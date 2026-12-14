@@ -508,7 +508,7 @@ sns.relplot(data=gapminder, x="year", y="gdpPercap", units="country", estimator=
 ```
 
 ![Line plots of GDP per capita over time, with a separate panel for each continent](
-    fig/02-line-plot-facet.png
+    fig/02-line-plot-facet-seaborn.png
 ){
     alt="A grid of line plots, one panel per continent, each showing year on the x-axis and GDP per capita on the y-axis with one line per country."
 }
