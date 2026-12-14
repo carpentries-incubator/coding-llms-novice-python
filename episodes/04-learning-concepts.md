@@ -34,15 +34,15 @@ Just like when composing search terms to maximise the chances of finding what yo
 ### Choose Your Words Carefully
 In a new chat, prompt your chatbot with the following question:
 
-> What is a vector?
+> What is a list?
 
-If the response generated explains vectors as a mathematical concept, follow up to specify that you are interested in learning about vectors in programming.
+If the response generated explains lists in a general sense, follow up to specify that you are interested in learning about them in the context of programming.
 
-> What is a vector in programming?
+> What is a list in programming?
 
 Then, even more specifically:
 
-> What is a vector in R?
+> What is a list in Python?
 
 Can you follow the explanation provided in the response generated from this prompt? 
 Make a list of every technical term in the explanation and split that list into three categories: those terms/concepts that you feel you already understand well; those that you feel you understand a little; and those that you have not encountered before/have no understand of.
@@ -55,7 +55,7 @@ It can be helpful to answer these but you should use your own judgement to decid
 It is very easy to go too deep on this kind of exploration, especially when you are first starting out.
 This can result in a sense of becoming overwhelmed by so much new information, and/or losing sight of what you wanted to learn about in the first place.
 
-As a novice, it can be difficult to tell the difference between something that would be helpful to know at this stage of learning (vectors can only contain one type of data) and the things that are too much information right now (elements in a character vector are pointers to R's global string cache).
+As a novice, it can be difficult to tell the difference between something that would be helpful to know at this stage of learning (a list can hold items of different types, and can grow or shrink as your program runs) and the things that are too much information right now (a CPython list is implemented as a dynamic array of pointers to the objects it contains).
 You may find that you need to keep "reminding" your chatbot about your current level of expertise in order to keep the responses pitched to the right level.
 It can also help to ask "is understanding [technical term] necessary for me to keep learning right now?" or similar -- or ask a friend or colleague the same question to help guide your learning.
 
@@ -91,11 +91,11 @@ Chatbots can generate a practically endless supply of exercises to test your und
 
 ### Asking for Exercises
 Choose a new concept you have been introduced to in this lesson, which you would like to learn more about.
-For example, for loops, function definitions, or loading packages in R.
+For example, for loops, function definitions, or importing packages in Python.
 Ask your chatbot to generate three exercises to test your understanding of that concept.
 E.g.
 
-> Challenge me with three 'two truths and a lie' exercises about loading packages into an R session with the library function.
+> Challenge me with three 'two truths and a lie' exercises about limporting packages in Python with the import statement.
 
 Now, instead of solving the exercises it produces (save them for later if you like!), give feedback and additional information to the chatbot to help you refine your prompt so that it is most likely to produce exercises that:
 
@@ -108,8 +108,8 @@ Now, instead of solving the exercises it produces (save them for later if you li
 An example prompt that worked well for the lesson developers:
 
 > You are an expert instructor providing training in programming. 
-> I am an early career researcher and novice programmer, who wants to learn enough coding in R to be able to analyse my research data. 
-> So far I have encountered some basic scripting: loading data, plotting from a dataframe with ggplot2, looping through unique values in a column, defining and calling a function.
+> > I am an early career researcher and novice programmer, who wants to learn enough coding in Python to be able to analyse my research data. 
+> So far I have encountered some basic scripting: loading data, plotting from a dataframe with seaborn, looping through unique values in a column, defining and calling a function.
 > Generate three exercises to help me expand and reinforce my understanding of function definitions. 
 > Do not use any concepts that I am not already familiar with, except where you want me to learn about it through the exercise itself. 
 > Each exercises should be slightly more difficult than the last, and the format of the exercises should vary i.e. not three multiple-choice questions in a row. 
@@ -134,9 +134,9 @@ Or you could draw a concept map, e.g.
 
 ```mermaid
 graph LR
-    A["Function Definition<br/>my_func <- function(x, y) {...}"]
+    A["Function Definition<br/>def my_func(x, y): ..."]
     B["Arguments/Parameters<br/>x, y"]
-    C["Return Value<br/>last expression evaluated"]
+    C["Return Value<br/>given by the return statement"]
 
     A -->|"takes"| B
     B -->|"used inside body"| A
