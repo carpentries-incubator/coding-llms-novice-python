@@ -37,42 +37,28 @@ And your ability to trace the flow of the generated code and test or query the p
 Before we start generating whole programs, let's spend some time modifying some existing code.
 It is fairly common to need to adapt or extend some code written by somebody else, and the experience here will help prepare you for generating new sections of code and whole programs from scratch later.
 
-[`plot_gapminder_lifeExp.R`](files/plot_gapminder_lifeExp.R) loads a CSV file of data from Gapminder and creates two figures, showing how life expectancy has changed over time in countries on Africa and the Americas.
+[`02_plot_gapminder_lifeExp.py`](files/plot_gapminder_lifeExp.py) loads a CSV file of data from Gapminder and creates two figures, showing how life expectancy has changed over time in countries on Africa and the Americas.
 
-```r
-library(ggplot2)
+```python
+import pandas as pd
+import seaborn as sns
 
-fpath <- "~/Desktop/gapminder_data.csv"
+fpath = "data/gapminder_data.csv"
 
-gapminder <- read.csv(fpath)
+gapminder = pd.read_csv(fpath)
 
-summary(gapminder)
+print(gapminder.describe())
 
-americas <- gapminder[gapminder$continent == "Americas",]
-ggplot(data = americas, mapping = aes(x = year, y = lifeExp, color=continent)) +
-  geom_line() + facet_wrap( ~ country) +
-  labs(
-    x = "Year",              # x axis title
-    y = "Life expectancy",   # y axis title
-    title = "Figure 1",      # main title of figure
-    color = "Continent"      # title of legend
-  ) +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1))
+americas = gapminder[gapminder["continent"] == "Americas"]
+sns.relplot(data=americas, x="year", y="lifeExp", kind="line", col="country", col_wrap=5)
 
-africa <- gapminder[gapminder$continent == "Africa",]
-ggplot(data = africa, mapping = aes(x = year, y = lifeExp, color=continent)) +
-  geom_line() + facet_wrap( ~ country) +
-  labs(
-    x = "Year",              # x axis title
-    y = "Life expectancy",   # y axis title
-    title = "Figure 1",      # main title of figure
-    color = "Continent"      # title of legend
-  ) +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1))
+africa = gapminder[gapminder["continent"] == "Africa"]
+sns.relplot(data=africa, x="year", y="lifeExp", kind="line", col="country", col_wrap=5)
 ```
 
-The script can be opened and run in R Studio.
-As long as the associated data file, `gapminder_data.csv`, is present on the Desktop, the code will produce two figures.
+
+The script can be opened and run in Positron.
+As long as the associated data file is present at `data/gapminder_data.csv` in your project folder, the code will produce two figures.
 
 :::::::::::::::::::::::::::::::: caution
 
@@ -81,16 +67,16 @@ If you do not already have the data downloaded and saved on your system, follow 
 
 ::::::::::::::::::::::::::::::::::::::::
 
-![_Life expectancy over time in countries on Africa_](fig/lifeExp_plot_Africa.png){alt="multi-panel figure of line plots, one per country, showing life expectancy between 1952 and 2007 observed in countries on Africa."}
+![_Life expectancy over time in countries on Africa_](fig/05-lifeExp-plot-Africa.png){alt="multi-panel figure of line plots, one per country, showing life expectancy between 1952 and 2007 observed in countries on Africa."}
 
-![_Life expectancy over time in countries on the Americas_](fig/lifeExp_plot_Americas.png){alt="multi-panel figure of line plots, one per country, showing life expectancy between 1952 and 2007 observed in countries on the Americas."}
+![_Life expectancy over time in countries on the Americas_](fig/05-lifeExp-plot-Americas.png){alt="multi-panel figure of line plots, one per country, showing life expectancy between 1952 and 2007 observed in countries on the Americas."}
 
 This code works -- it runs without errors and produces plots -- but definitely has room for improvement.
 
 What suggestions does the chatbot have for how this short program could be improved?
 Provide the script to the chatbot along with the prompt quoted below: most chatbots provide a way to upload a file but you can copy/paste the whole code block above if not.
 
-> I have inherited this R script from a colleague and would like to tidy it up and ensure that the code follows good practices that will make it easy to maintain and adapt in the future. 
+> I have inherited this Python script from a colleague and would like to tidy it up and ensure that the code follows good practices that will make it easy to maintain and adapt in the future. 
 > Review section 2, Software, of Good Enough Practices for Scientific Computing, available at https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005510 then give me a short list of ways that the script could be improved. 
 > Describe the potential improvements in terms that will be understandable for a novice programmer, and include examples where necessary.
 > Do not make any changes to the script I have provided.
