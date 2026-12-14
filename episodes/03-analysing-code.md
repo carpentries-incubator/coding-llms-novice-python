@@ -25,21 +25,20 @@ _After following this episode, learners will be able to..._
 ## Understanding Existing Code
 The code below generates a set of line plots showing how average life expectancy has changed over time in countries in the Americas, which are then saved to image files in an output directory.
 
-```R
-library(ggplot2)
+```python
+import pandas as pd
+import seaborn as sns
 
-plot_life_expectancy <- function(df, country, outdir="results") {
-  lifeExp_plot <- ggplot(data = df[df$country == country,], mapping = aes(x = year, y = lifeExp)) +
-    geom_line()
-  ggsave(filename = paste0(outdir, "/", country, "_lifeExp.png"), plot = lifeExp_plot, width = 12, height = 10, dpi = 300, units = "cm")
-}
+def plot_life_expectancy(df, country, outdir="results"):
+    country_data = df[df["country"] == country]
+    plot = sns.relplot(data=country_data, x="year", y="lifeExp", kind="line")
+    plot.savefig(f"{outdir}/{country}_lifeExp.png")
 
-gapminder <- read.csv('gapminder_data.csv')
-americas <- gapminder[gapminder$continent == "Americas",]
+gapminder = pd.read_csv("data/gapminder_data.csv")
+americas = gapminder[gapminder["continent"] == "Americas"]
 
-for (country in unique(americas$country)) {
-  plot_life_expectancy(americas, country)
-}
+for country in americas["country"].unique():
+    plot_life_expectancy(americas, country)
 ```
 
 There is a lot to understand in these eleven lines and, if you have never written any code before, it can feel overwhelming to be presented with a program like this.
@@ -63,74 +62,76 @@ Comparing the results against your prediction will help you spot and correct any
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-```R 
-unique(americas$country)
+```python
+americas["country"].unique()
 ```
 
 ```output
- [1] "Argentina"           "Bolivia"             "Brazil"              "Canada"              "Chile"              
- [6] "Colombia"            "Costa Rica"          "Cuba"                "Dominican Republic"  "Ecuador"            
-[11] "El Salvador"         "Guatemala"           "Haiti"               "Honduras"            "Jamaica"            
-[16] "Mexico"              "Nicaragua"           "Panama"              "Paraguay"            "Peru"               
-[21] "Puerto Rico"         "Trinidad and Tobago" "United States"       "Uruguay"             "Venezuela"   
+array(['Argentina', 'Bolivia', 'Brazil', 'Canada', 'Chile', 'Colombia',
+       'Costa Rica', 'Cuba', 'Dominican Republic', 'Ecuador',
+       'El Salvador', 'Guatemala', 'Haiti', 'Honduras', 'Jamaica',
+       'Mexico', 'Nicaragua', 'Panama', 'Paraguay', 'Peru',
+       'Puerto Rico', 'Trinidad and Tobago', 'United States', 'Uruguay',
+       'Venezuela'], dtype=object)
 ```
 
 :::::::::::::::::::::::::::::::::::::::::: callout
 
-### R Studio Makes This Easier
-Working in R Studio, you can also select some of the code and press the "Run" button to run only that selection.
+### Positron Makes This Easier
+Working in Positron, you can also select some of the code in the editor and run only that selection (press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or <kbd>Cmd</kbd>+<kbd>Enter</kbd>, or use the **Run** button).
 This works for multiple lines, a single line, or even part of a line.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Making a small adjustment to the code before running it again is another good way to build and test your understanding.
 
-```R
-unique(americas$continent)
+```python
+americas["continent"].unique()
 ```
 
 ```output
-[1] "Americas"
+array(['Americas'], dtype=object)
 ```
 
 As long as you do this on a copy, you can always recover the original version.
 And you can learn a lot about how a program works through this kind of reverse-engineering.
 
-Let's do this again to explore what the `paste0(...)` part is doing:
+Let's do this again to explore what the `f"..."` part is doing:
 
-```R
-paste0(outdir, "/", country, "_lifeExp.png")
+```python
+f"{outdir}/{country}_lifeExp.png"
 ```
 
 ```error
-Error: object 'outdir' not found
+NameError: name 'outdir' is not defined
 ```
 
+
 This error message tells us that we cannot run that section of the code on its own: 
-`outdir` is a _variable_ that gets assigned a value in the code, and that value is then used in the `paste0` _function_ in some way (`country` is another variable).
+`outdir` is a _variable_ that gets assigned a value in the code, and that value is then used to build the filename in some way (`country` is another variable).
 When we run the whole program, these variables are being created and assigned a value.
 But when we try to run the function in isolation, they are not.
 So we need to also define the variables, or replace them with values directly.
 
-```R
+```python
 # option 1: assign values to the variables
-outdir <- "output_directory"
-country <- "germany"
-paste0(outdir, "/", country, "_lifeExp.png")
+outdir = "output_directory"
+country = "germany"
+f"{outdir}/{country}_lifeExp.png"
 ```
 
 ```output
-[1] "output_directory/germany_lifeExp.png"
+'output_directory/germany_lifeExp.png'
 ```
 
-```R
+```python
 # option 2: replace the variables with literal values
 
-paste0("output_directory", "/", "germany", "_lifeExp.png")
+"output_directory/germany_lifeExp.png"
 ```
 
 ```output
-[1] "output_directory/germany_lifeExp.png"
+'output_directory/germany_lifeExp.png'
 ```
 
 :::::::::::::::::::::::::::::::::::::::::: callout
@@ -141,7 +142,7 @@ As well as using them to annotate code as we did above, we can add `#` at the st
 This is another quick way of isolating particular line(s) of the code that we want to run: "comment out" the other lines then run the program.
 
 Most text editors provide a keyboard shortcut to quickly comment out/in lines, and getting used to this can be a great time-saver.
-(Look under the `Code` dropdown menu for the keyboard shortcut in R Studio on your system.)
+(In Positron, the keyboard shortcut to toggle comments is <kbd>Ctrl</kbd>+<kbd>/</kbd> or <kbd>Cmd</kbd>+<kbd>/</kbd>.)
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -171,39 +172,38 @@ While advanced "debugger" tools exist to do this more rigorously, a lot of begin
 telling the program to report what things look like while it runs.
 This is done with the `print` function:
 
-```R
-for (country in unique(americas$country)) {
-  print(country)
-  plot_life_expectancy(gapminder, country)
-}
+```python
+for country in americas["country"].unique():
+    print(country)
+    plot_life_expectancy(americas, country)
 ```
 
 ```output
-[1] "Argentina"
-[1] "Bolivia"
-[1] "Brazil"
-[1] "Canada"
-[1] "Chile"
-[1] "Colombia"
-[1] "Costa Rica"
-[1] "Cuba"
-[1] "Dominican Republic"
-[1] "Ecuador"
-[1] "El Salvador"
-[1] "Guatemala"
-[1] "Haiti"
-[1] "Honduras"
-[1] "Jamaica"
-[1] "Mexico"
-[1] "Nicaragua"
-[1] "Panama"
-[1] "Paraguay"
-[1] "Peru"
-[1] "Puerto Rico"
-[1] "Trinidad and Tobago"
-[1] "United States"
-[1] "Uruguay"
-[1] "Venezuela"
+Argentina
+Bolivia
+Brazil
+Canada
+Chile
+Colombia
+Costa Rica
+Cuba
+Dominican Republic
+Ecuador
+El Salvador
+Guatemala
+Haiti
+Honduras
+Jamaica
+Mexico
+Nicaragua
+Panama
+Paraguay
+Peru
+Puerto Rico
+Trinidad and Tobago
+United States
+Uruguay
+Venezuela
 ```
 
 These `print` lines can be commented out and in as needed while you experiment with your code, and you can delete them when you are done.
@@ -223,69 +223,67 @@ Try making these changes and reflect on whether or not your expectations were co
 ### An Educational Example
 You might choose to look at how the name of the output file changes as the program runs.
 To do that, we need to edit the `plot_life_expectancy` function that is run in loop.
-Unlike built-in functions like `print` and `unique`, which exist in R by default, `plot_life_expectancy` is defined in our program.
+Unlike `print` (a built-in function) or `.unique()` (which comes with pandas), `plot_life_expectancy` is defined in our own program.
 
-```R
-plot_life_expectancy <- function(df, country, outdir="results") {
-  lifeExp_plot <- ggplot(data = americas[americas$country == country,], mapping = aes(x = year, y = lifeExp)) +
-    geom_line()
-  ggsave(filename = paste0(outdir, "/", country, "_lifeExp.png"), plot = lifeExp_plot, width = 12, height = 10, dpi = 300, units = "cm")
-}
+```python
+def plot_life_expectancy(df, country, outdir="results"):
+    country_data = df[df["country"] == country]
+    plot = sns.relplot(data=country_data, x="year", y="lifeExp", kind="line")
+    plot.savefig(f"{outdir}/{country}_lifeExp.png")
 ```
 
-It is then run in the `for` loop, once for each country in the Americas, with the `country` parameter changing each time.
+It is then run in the `for` loop, once for each country in the Americas, with the `country` variable changing each time.
 
-```R
-for (country in unique(americas$country)) {
-  plot_life_expectancy(gapminder, country)
-}
+```python
+for country in americas["country"].unique():
+    plot_life_expectancy(americas, country)
 ```
 
-To look at how the name of the output file used in that function changes each time, we need to tell our function to print out the result of `paste0`:
+To look at how the name of the output file used in that function changes each time, we need to tell our function to print out the f
+ilename:
 
-```R
-plot_life_expectancy <- function(df, country, outdir="results") {
-  lifeExp_plot <- ggplot(data = americas[americas$country == country,], mapping = aes(x = year, y = lifeExp)) +
-    geom_line()
-  print(paste0(outdir, "/", country, "_lifeExp.png"))
-  ggsave(filename = paste0(outdir, "/", country, "_lifeExp.png"), plot = lifeExp_plot, width = 12, height = 10, dpi = 300, units = "cm")
-}
+```python
+def plot_life_expectancy(df, country, outdir="results"):
+    country_data = df[df["country"] == country]
+    plot = sns.relplot(data=country_data, x="year", y="lifeExp", kind="line")
+    print(f"{outdir}/{country}_lifeExp.png")
+    plot.savefig(f"{outdir}/{country}_lifeExp.png")
 ```
 
 This `print` will be run every time the `plot_life_expectancy` function is called, so we will see it for each country as the loop progresses:
 
-```R
-for (country in unique(americas$country)) {
-  plot_life_expectancy(gapminder, country)
-}
+```python
+for country in americas["country"].unique():
+    plot_life_expectancy(americas, country)
 ```
 
+
 ```output
-[1] "results/Argentina_lifeExp.png"
-[1] "results/Bolivia_lifeExp.png"
-[1] "results/Brazil_lifeExp.png"
-[1] "results/Canada_lifeExp.png"
-[1] "results/Chile_lifeExp.png"
-[1] "results/Colombia_lifeExp.png"
-[1] "results/Costa Rica_lifeExp.png"
-[1] "results/Cuba_lifeExp.png"
-[1] "results/Dominican Republic_lifeExp.png"
-[1] "results/Ecuador_lifeExp.png"
-[1] "results/El Salvador_lifeExp.png"
-[1] "results/Guatemala_lifeExp.png"
-[1] "results/Haiti_lifeExp.png"
-[1] "results/Honduras_lifeExp.png"
-[1] "results/Jamaica_lifeExp.png"
-[1] "results/Mexico_lifeExp.png"
-[1] "results/Nicaragua_lifeExp.png"
-[1] "results/Panama_lifeExp.png"
-[1] "results/Paraguay_lifeExp.png"
-[1] "results/Peru_lifeExp.png"
-[1] "results/Puerto Rico_lifeExp.png"
-[1] "results/Trinidad and Tobago_lifeExp.png"
-[1] "results/United States_lifeExp.png"
-[1] "results/Uruguay_lifeExp.png"
-[1] "results/Venezuela_lifeExp.png"
+results/Argentina_lifeExp.png
+results/Bolivia_lifeExp.png
+results/Brazil_lifeExp.png
+results/Canada_lifeExp.png
+results/Chile_lifeExp.png
+results/Colombia_lifeExp.png
+results/Costa Rica_lifeExp.png
+results/Cuba_lifeExp.png
+results/Dominican Republic_lifeExp.png
+results/Ecuador_lifeExp.png
+results/El Salvador_lifeExp.png
+results/Guatemala_lifeExp.png
+results/Haiti_lifeExp.png
+results/Honduras_lifeExp.png
+results/Jamaica_lifeExp.png
+results/Mexico_lifeExp.png
+results/Nicaragua_lifeExp.png
+results/Panama_lifeExp.png
+results/Paraguay_lifeExp.png
+results/Peru_lifeExp.png
+results/Puerto Rico_lifeExp.png
+results/Trinidad and Tobago_lifeExp.png
+results/United States_lifeExp.png
+results/Uruguay_lifeExp.png
+results/Venezuela_lifeExp.png
 ```
 
 ::::::::::::::::::::::::::::::::::::::::
@@ -311,46 +309,49 @@ Using pencil and paper, <https://tldraw.com>, or another tool, draw a flow chart
 ## Getting Unstuck
 
 Manually reverse-engineering code will not always help you, though, and you can expect to get stuck from time to time.
-For example, what happens if we run the `library(ggplot2)` part of the example code in isolation?
+For example, what happens if we run the `import seaborn as sns` part of the example code in isolation?
 
-```R
-library(ggplot2)
+```python
+import seaborn as sns
 ```
 
 After a short pause (a sign that _something_ is happening), the prompt returns but we get no additional output.
 This is difficult to interpret!
 We might try adding a call to `print` afterwards, but that doesn't seem to help:
 
-```R
-library(ggplot2)
-print(ggplot2)
+```python
+import seaborn as sns
+print(seaborn)
 ```
 
 ```error
-Error: object 'ggplot2' not found
+NameError: name 'seaborn' is not defined
 ```
+
+(This happens because we imported the library under the name `sns`, which means that the name `seaborn` is not defined.)
 
 We could also adjust the code and re-run it, to see what happens:
 
-```R
-library(fgplot2)
+```python
+import seaborne
 ```
 
 ```error
-Error in library(fgplot2) : there is no package called ‘fgplot2’
+ModuleNotFoundError: No module named 'seaborne'
 ```
 
 This gives us some more information, but how helpful it is will depend on our prior knowledge of the concepts and technical terminology of the R language.
-If we do not already know what a package is, the error message is of limited use.
+If we do not already know what a module is, the error message is of limited use.
 
-R provides a built-in `help` function.
-We can use it to view the documentation of a given function.
+Python provides a built-in `help` function.
+We can use it to view the documentation of a given function or module.
 
-```R
-help(library)
+```python
+help(sns.lineplot)
 ```
 
 These documentation pages are a rich source of information but are usually more accessible to those already knowledgable about the language/with more experience of coding.
+
 If `help` does not give you what you need, you could try:
 
 1. Searching the internet for an answer to your question. 
@@ -390,24 +391,23 @@ Ask learners if the response(s) include any jargon that they are not familiar wi
 ### Explain This Code
 Submit the prompt below to your chatbot:
 
-> I am a novice programmer learning to code with R.
+> I am a novice programmer learning to code with Python.
 > Explain what this code does:
 > 
-> ```R
-> library(ggplot2)
+> ```python
+> import pandas as pd
+> import seaborn as sns
 > 
-> plot_life_expectancy <- function(df, country, outdir="results") {
->   lifeExp_plot <- ggplot(data = df[df$country == country,], mapping = aes(x = year, y = lifeExp)) +
->     geom_line()
->   ggsave(filename = paste0(outdir, "/", country, "_lifeExp.png"), plot = lifeExp_plot, width = 12, height = 10, dpi = 300, units = "cm")
-> }
+> def plot_life_expectancy(df, country, outdir="results"):
+>     country_data = df[df["country"] == country]
+>     plot = sns.relplot(data=country_data, x="year", y="lifeExp", kind="line")
+>     plot.savefig(f"{outdir}/{country}_lifeExp.png")
 > 
-> gapminder <- read.csv('gapminder_data.csv')
-> americas <- gapminder[gapminder$continent == "Americas",]
+> gapminder = pd.read_csv("data/gapminder_data.csv")
+> americas = gapminder[gapminder["continent"] == "Americas"]
 > 
-> for (country in unique(americas$country)) {
->   plot_life_expectancy(americas, country)
-> }
+> for country in americas["country"].unique():
+>     plot_life_expectancy(americas, country)
 > ```
 
 Consider the response you received:
