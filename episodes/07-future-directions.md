@@ -87,13 +87,13 @@ Most learners who have found this workshop valuable will benefit from learning m
 * More features of an Integrated Development Environment (IDE):
   these powerful editor tools are designed to facilitate software development, e.g. through debugging tools, combined views of the editor, program output, environment information, and warning/error logs.
   Many include features that integrate AI coding assistance.
-  [Positron](https://positron.posit.co/) and RStudio are popular choices for R; [Visual Studio Code](https://code.visualstudio.com/) (or the open source equivalent, [VSCodium](https://vscodium.com/)) is a popular general choice.
+  [Positron](https://positron.posit.co/) and [Visual Studio Code](https://code.visualstudio.com/) (or the open source equivalent, [VSCodium](https://vscodium.com/)) are popular choices for Python.
 * Version control:
   refer to the discussion above.
   The key concepts to learn include: commits, commit messages and commit history, diffs, and branches.
   [Software Carpentry's _Version Control with Git_](https://swcarpentry.github.io/git-novice/) is a good place to start.
 * Additional key concepts in programming: 
-  environment management; Markdown and documentation; logical operators (`>=`, `==`, `!=`, `&&`, `||`, etc) and control flow (`if`, `else`, `while`, etc); fundamental data structures in your chosen programming language.
+  environment management; Markdown and documentation; logical operators (`>=`, `==`, `!=`, `and`, `or`, etc) and control flow (`if`, `else`, `while`, etc); fundamental data structures in your chosen programming language.
 * Testing code: as mentioned in the previous episode, frameworks for automated testing exist for almost every programming language.  
   Validation of results and intermediate calculations is essential and formal tests make this much easier.
   Software Carpentry's [_Building Better Research Software_](https://carpentries-incubator.github.io/better-research-software/06-code-correctness.html) lesson provides a good introduction.
