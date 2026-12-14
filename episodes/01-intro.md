@@ -118,9 +118,9 @@ The default layout split Positron's interface into four main panes:
 
 ### Running commands
 
-You can get output from R by typing math in the console:
+You can get output from Python by typing math in the console:
 
-```r
+```python
 3 + 5
 ```
 
@@ -128,7 +128,7 @@ You can get output from R by typing math in the console:
 [1] 8
 ```
 
-```r
+```python
 12 / 7
 ```
 
@@ -140,46 +140,43 @@ You can get output from R by typing math in the console:
 
 However, to do useful and interesting things, we need to assign *values* to *objects* and name them through *variables*.
 
-A *value* is a piece of information that we want to store and retrieve at some later time, i.e. a number, a sequence of numbers, or even collections of data, for now we will start with numbers and later move onto collections of numbers which in R are called *vectors*.
-
-An *object* is programming speak for a thing with known properties.
-You can think of an object as a box with a label, holding the value inside.
+A *value* is a piece of information that we want to store and retrieve at some later time, i.e. a number, a sequence of numbers, or even collections of data.
+For now we will start with numbers and later move onto larger collections of values, such as a table read from a file.
 
 A *variable* is a name that refers to an object.
 You can use any name such as `x`, `current_temperature`, or `subject_id` but we recommend keeping object names explicit and not too long.
 
-To create an object, we need to give it a name followed by the assignment operator `<-`, and the value we want to give it:
+To create a variable, we write its name, then the assignment operator `=`, then the value we want to give it:
 
-```r
-weight_kg <- 55
+```python
+weight_kg = 55
 ```
 
-`<-` is the assignment operator.
-It assigns values on the right to objects on the left.
-So, after executing `weight_kg <- 55`, the value of `weight_kg` is `55`.
-The arrow can be read as 55 **goes into** `weight_kg`.
+`=` is the assignment operator.
+It assigns the value on the right to the variable on the left.
+So, after running `weight_kg = 55`, the variable `weight_kg` holds the value `55`.
+You can read this as _"`weight_kg` is set to 55"_.
 
-### What is my object?
+### What is my variable?
 
-Once an *object* is created there are two ways we can get information about that object:
+Once a variable is created, there are two easy ways to see information about it:
 
-1. Environment tab -- In the Environment tab in the top right of RStudio, 'weight\_kg' has the type numeric length 1 and value 55.
-Make sure to keep an eye on the other values that appear here when using RStudio to understand what objects you have.
-This tab is great for small variables, when inspecting larger or more complicated objects it is better to use more advanced methods we will cover later on.
+1. **The Variable pane:** In the _Variables_ tab of the session information pane, `weight_kg` is listed with the type `int` (short for "integer") and the value `55`.
+   This list of variables will update as you work, and can be helpful to keep track of what is happening.
 
-2. Print command -- When assigning a value to an object, R does not print anything.
-You can force R to print the value by using parentheses or by typing the object name:
+2. **Displaying the value:** Assigning a value to a variable does not produce any output.
+To inspect the value of a variable, you can type the variable's name on its own in the Console, or use the `print` function:
 
-```r
-weight_kg <- 55    # doesn't print anything
-(weight_kg <- 55)  # but putting parenthesis around the call prints the value of `weight_kg`
-weight_kg          # and so does typing the name of the object
+```python
+weight_kg = 55     # assign the value; no output
+weight_kg          # type the variable name in the Console and press Enter to display its value
+print(weight_kg)   # display the value of the variable as output from a script
 ```
 
 ## Load Data
 
 [Gapminder](https://gapminder.org) provides data to help people better understand global macrotrends.
-We'll use a subset from the [gapminder](https://jennybc.github.io/gapminder) package that contains six variables:
+We'll use a subset of the Gapminder data, provided as a CSV file, that contains six variables:
 
 | Column      | Description              |
 |:------------|:-------------------------|
@@ -190,78 +187,74 @@ We'll use a subset from the [gapminder](https://jennybc.github.io/gapminder) pac
 | lifeExp     | life expectancy at birth |
 | gdpPercap   | per-capita GDP           |
 
-We are going to use the R function `download.file()` to download the CSV file that contains the gapminder data.
-Lets investigate the `download.file()` function.
+This data is included in the example files that you downloaded during the workshop setup, inside a folder called `data`.
 
-In the R console type `help( download.file )` and then look at the help view that will open on the bottom right.
-We can see a description and a list of arguments.
-We need the first two, `url` and `destfile`.
+To begin working with it, we need to import a popular _library_ for data analysis in Python, called **pandas**.
+A library is a collection of specialised functionality that can be added to a Python session.
 
-- url: A character string giving a source URL for the data we use
-  "<https://swcarpentry.github.io/r-novice-gapminder/data/gapminder_data.csv>".
-- destfile: A character string (or *vector*) denoting the
-  destination and name for the downloaded data we use
-  "gapminder\_data.csv".
+Before a library can be used in a session, it must be installed on the system (once) and *imported* into the session (every time it is needed).
 
-```r
-download.file(url = "https://swcarpentry.github.io/r-novice-gapminder/data/gapminder_data.csv",
-              destfile = "gapminder_data.csv")
+Pandas was installed during the workshop setup, and can now be imported:
+
+```python
+import pandas as pd
 ```
 
-You are now ready to load the data!
-We use `read.csv()` to load the content of the CSV file as an object of class `data.frame`, we can again use `help( read.csv )` to learn about the arguments.
-This time we just need the first argument `file` which we give the location of the file i.e. `destfile` from before.
+`as pd` allows us to refer to pandas by an abbreviated name, so that we can type `pd` instead of `pandas` each time.
+This is an extremely common convention.
 
-```r
-gapminder <- read.csv( "gapminder_data.csv" )
+Now that is has been imported, we can use pandas to load the data.
+
+```python
+gapminder = pd.read_csv("data/gapminder_data.csv")
 ```
+
+We are using the `read_csv()` function from pandas to read the data from the file and store it in a *DataFrame*: a specialised kind of variable that pandas provides for holding rows and columns of data.
 
 This statement doesn't produce any output because, as you might recall, assignments don't display anything.
-If we want to check that our data has been loaded, we can check the environment pane in RStudio.
+If we want to check that our data has been loaded, we can check the Variables pane again in Positron.
 
-To check the top (the first 6 lines) of this data frame we use the function `head()`:
+To look at the top of the data, we use the DataFrame's `head()` method:
 
-```r
-head( gapminder )
+```python
+gapminder.head()
 ```
 
 ```output
-      country year      pop continent lifeExp gdpPercap
-1 Afghanistan 1952  8425333      Asia  28.801  779.4453
-2 Afghanistan 1957  9240934      Asia  30.332  820.8530
-3 Afghanistan 1962 10267083      Asia  31.997  853.1007
-4 Afghanistan 1967 11537966      Asia  34.020  836.1971
-5 Afghanistan 1972 13079460      Asia  36.088  739.9811
-6 Afghanistan 1977 14880372      Asia  38.438  786.1134
+       country  year       pop continent  lifeExp   gdpPercap
+0  Afghanistan  1952   8425333      Asia   28.801  779.445314
+1  Afghanistan  1957   9240934      Asia   30.332  820.853030
+2  Afghanistan  1962  10267083      Asia   31.997  853.100710
+3  Afghanistan  1967  11537966      Asia   34.020  836.197138
+4  Afghanistan  1972  13079460      Asia   36.088  739.981106
 ```
 
-Quickly explore the dataset using the `summary()` function:
+By default, `head()` shows the first five rows.
+The numbers down the left-hand side (0, 1, 2, …) are the DataFrame's *index*: a unique number of each row.
+You can ask for a different number of rows by putting it in the brackets, for example `gapminder.head(10)`.
 
-```r
-summary( gapminder )
+Quickly explore the dataset using the `describe()` method:
+
+```python
+gapminder.describe()
 ```
 
 ```output
-   country               year           pop             continent        
- Length:1704        Min.   :1952   Min.   :6.001e+04   Length:1704       
- Class :character   1st Qu.:1966   1st Qu.:2.794e+06   Class :character  
- Mode  :character   Median :1980   Median :7.024e+06   Mode  :character  
-                    Mean   :1980   Mean   :2.960e+07                     
-                    3rd Qu.:1993   3rd Qu.:1.959e+07                     
-                    Max.   :2007   Max.   :1.319e+09                     
-    lifeExp        gdpPercap       
- Min.   :23.60   Min.   :   241.2  
- 1st Qu.:48.20   1st Qu.:  1202.1  
- Median :60.71   Median :  3531.8  
- Mean   :59.47   Mean   :  7215.3  
- 3rd Qu.:70.85   3rd Qu.:  9325.5  
- Max.   :82.60   Max.   :113523.1  
+              year           pop      lifeExp      gdpPercap
+count  1704.00000  1.704000e+03  1704.000000    1704.000000
+mean   1979.50000  2.960121e+07    59.474439    7215.327081
+std      17.26533  1.061579e+08    12.917107    9857.454543
+min    1952.00000  6.001100e+04    23.599000     241.165877
+25%    1965.75000  2.793664e+06    48.198000    1202.060309
+50%    1979.50000  7.023596e+06    60.712500    3531.846989
+75%    1993.25000  1.958522e+07    70.845500    9325.462346
+max    2007.00000  1.318683e+09    82.603000  113523.132900
 ```
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Choosing which and when to use Generative AI tools require thoughtful goal-setting
-- R and RStudio provide a reasonable entry point with a large and welcoming community
-- The Gapminder dataset contains global metrics for data analysis
+- Choosing which and when to use Generative AI tools require thoughtful goal-setting.
+- Python and Positron provide a reasonable entry point with a focus on data analysis.
+- The Gapminder dataset contains global metrics for data analysis.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
