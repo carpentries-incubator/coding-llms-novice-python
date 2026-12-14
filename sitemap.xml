@@ -31,7 +31,13 @@
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/LICENSE.html</loc>
   </url>
   <url>
+    <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/aio.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/citation.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/images.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/index.html</loc>
@@ -67,10 +73,22 @@
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/LICENSE.html</loc>
   </url>
   <url>
+    <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/aio.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/citation.html</loc>
   </url>
   <url>
+    <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/images.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/index.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/instructor-notes.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/key-points.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/profiles.html</loc>
@@ -80,6 +98,12 @@
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor/reference.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/instructor-notes.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/key-points.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/coding-llms-novice-python/profiles.html</loc>
