@@ -65,91 +65,78 @@ You may only notice them with specific inputs or edge cases, meaning AI-generate
 For the challenges in this episode we will extend the life expectancy plotting code from the previous episode. 
 In addition to the plotting function we wrote before, we have asked a chatbot for code that calculates how much life expectancy changed in each country of a continent between the first and last years in the data, and plots the result.
  
-Copy the code below into a new R script and run it. 
-You will need the `gapminder_data.csv` file from the previous episode in your working directory.
+Copy the code below into a new Python script and run it. 
+You will need the `gapminder_data.csv` file from the previous episode in the `data` folder of your project (`data/gapminder_data.cs
+v`).
 
 
-```r
-library(ggplot2)
- 
-gapminder <- read.csv("gapminder_data.csv")
- 
-summary(gapminder)
+```python
+import pandas as pd
+import seaborn as sns
+
+gapminder = pd.read_csv("data/gapminder_data.csv")
+
+print(gapminder.describe())
  
 # Calculate the change in life expectancy for each country in a continent
-calculate_life_expectancy_change <- function(data, continent_name) {
- 
-  continent_data <- data[data$continent == continent_name, ]
-  countries <- unique(continent_data$country)
- 
-  results <- data.frame()
- 
-  for (country_name in countries) {
- 
-    country_data <- continent_data[continent_data$country == country_name, ]
-    country_data <- country_data[order(country_data$year), ]
-    n <- nrow(country_data)
- 
-    # Life expectancy in the earliest and most recent years
-    first_life_exp <- country_data$lifeExp[1]
-    last_life_exp <- country_data$lifeExp[n - 1]
- 
-    total_change <- last_life_exp - first_life_exp
-    years_covered <- max(country_data$year) - min(country_data$year)
-    change_per_year <- total_change / years_covered
- 
-    results <- rbind(
-      results,
-      data.frame(
-        country = country_name,
-        continent = continent_name,
-        total_change = total_change,
-        change_per_year = change_per_year
-      )
-    )
-  }
- 
-  return(results)
-}
+def calculate_life_expectancy_change(data, continent_name):
+
+    continent_data = data[data["continent"] == continent_name]
+    countries = continent_data["country"].unique()
+
+    results = []
+
+    for country_name in countries:
+
+        country_data = continent_data[continent_data["country"] == country_name]
+        country_data = country_data.sort_values("year")
+        n = len(country_data)
+
+        years_covered = country_data["year"].max() - country_data["year"].min()
+
+        # life expectancy from the first year up to the most recent year
+        window = country_data.iloc[0:n - 1]
+        first_life_exp = window["lifeExp"].iloc[0]
+        last_life_exp = window["lifeExp"].iloc[-1]
+
+        total_change = last_life_exp - first_life_exp
+        change_per_year = total_change / years_covered
+
+        results.append({
+            "country": country_name,
+            "continent": continent_name,
+            "total_change": total_change,
+            "change_per_year": change_per_year,
+        })
+
+    return pd.DataFrame(results)
  
 # Plot the total change in life expectancy for each country
-plot_life_expectancy_change <- function(change_data) {
- 
-  ggplot(
-    data = change_data,
-    mapping = aes(x = reorder(country, total_change), y = total_change)
-  ) +
-    geom_col() +
-    coord_flip() +
-    labs(
-      x = "Country",
-      y = "Change in life expectancy (years)"
-    )
-}
- 
+def plot_life_expectancy_change(change_data):
+
+    change_data = change_data.sort_values("total_change")
+    ax = sns.barplot(data=change_data, x="total_change", y="country")
+    ax.set(xlabel="Change in life expectancy (years)", ylabel="Country")
+
+
 # Plot life expectancy over time (from the previous episode)
-plot_continent_life_expectancy <- function(data, continent_name) {
- 
-  continent_data <- data[data$continent == continent_name, ]
- 
-  ggplot(
-    data = continent_data,
-    mapping = aes(x = year, y = lifeExp, color = continent)
-  ) +
-    geom_line() +
-    facet_wrap(~ country) +
-    labs(
-      x = "Year",
-      y = "Life expectancy"
-    ) +
-    theme(
-      axis.text.x = element_text(angle = 90, hjust = 1)
+def plot_continent_life_expectancy(data, continent_name):
+
+    continent_data = data[data["continent"] == continent_name]
+
+    sns.relplot(
+        data=continent_data,
+        x="year",
+        y="lifeExp",
+        kind="line",
+        col="country",
+        col_wrap=5,
     )
-}
- 
-americas_change <- calculate_life_expectancy_change(gapminder, "Americas")
+
+
+americas_change = calculate_life_expectancy_change(gapminder, "Americas")
 plot_life_expectancy_change(americas_change)
- 
+
 plot_continent_life_expectancy(gapminder, "Americas")
 ```
 The code runs without any error messages and produces sensible-looking plots. 
@@ -174,13 +161,15 @@ Read through the definition of the `calculate_life_expectancy_change` function c
  
 The line
  
-```r
-last_life_exp <- country_data$lifeExp[n - 1]
+```python
+window = country_data.iloc[0:n - 1]
 ```
  
 has an off-by-one error. 
-The comment says this is the life expectancy in the *most recent* year, but because `n` is the number of rows, `[n - 1]` selects the *second-to-last* row. 
-On the gapminder data that is 2002 rather than 2007. It should be `[n]`.
+The comment above it says we are looking at the data "up to the most recent year", but `iloc[0:n - 1]` is a *half-open* slice: it keeps rows from `0` up to, *but not including*, row `n - 1`, so it quietly drops the final row.
+That means `last_life_exp` ends up being the *second-to-last* year rather than the most recent one.
+On the gapminder data that is 2002 rather than 2007. 
+It should be `iloc[0:n]` (or we could drop the slice and use `country_data` directly).
  
 Notice that:
  
@@ -188,12 +177,13 @@ Notice that:
 - the results are plausible (every country just shows a slightly smaller improvement than it should), and
 - the plots look perfectly reasonable.
 
-Did you spot it by reading? If not, don't worry. This kind of error is easy to miss by eye, which is why the next challenges look at ways of detecting problems by running the code.
+Did you spot it by reading? 
+If not, don't worry.
+This kind of error is easy to miss by eye, which is why the next challenges look at ways of detecting problems by running the code.
  
 :::::::::::::
  
 ::::::::::::::::
-
 
 
 ## How can we detect any errors? 
@@ -242,13 +232,13 @@ Check results carefully. Think first about what you expect to see, and compare t
  
 Create a very small dataset where you can work out the answer by hand:
  
-```r
-test_data <- data.frame(
-  country   = c("A", "A", "B", "B"),
-  continent = "Testland",
-  year      = c(2000, 2010, 2000, 2010),
-  lifeExp   = c(40, 60, 50, 75)
-)
+```python
+test_data = pd.DataFrame({
+    "country":   ["A", "A", "B", "B"],
+    "continent": "Testland",
+    "year":      [2000, 2010, 2000, 2010],
+    "lifeExp":   [40, 60, 50, 75],
+})
 ```
 
 In country A, life expectancy was 40 in 2000 and 60 in 2010.
@@ -287,21 +277,21 @@ If we had looked at the output first, it would be much easier to convince oursel
 When looking for logical errors, it can be useful to print out the value of a variable at different stages throughout the code or at each iteration of the loop. 
  
 1. Add the following line inside the loop in `calculate_life_expectancy_change()`, immediately after `last_life_exp` is assigned:
-```r
-print(paste(country_name, "| first:", first_life_exp, "| last:", last_life_exp, "| n rows:", n))
+```python
+print(f"{country_name} | first: {first_life_exp} | last: {last_life_exp} | rows used: {len(window)} of {n}")
 ```
 
 Re-create the `calculate_life_expectancy_change()` function with the print statement included.
  
 2. Run the `calculate_life_expectancy_change()` function on the `Testland` data again.  What is unexpected in the output?
 
-3. Using the information from the output, edit the function so that the variable `last_life_exp` is actually using the last row in the dataframe.
+3. Using the information from the output, edit the function so that `last_life_exp` is actually using the last row in the dataframe.
 
 
 ::: solution
  
-1 and 2. The printed `last` value matches the `first` row of the data. `n` appears to refer to the last row of the dataset and therefore `n - 1` will refer to the row before the last row.
-3. Change `n - 1` to `n` to accurately refer to the last row in the dataset. 
+1 and 2. The printed `last` value matches the `first` value, and the output shows `rows used: 1 of 2` — only one of the two rows is being used. The slice `iloc[0:n - 1]` has dropped the final row, so the "last" value is really the first (and only) row of the window.
+3. Change `iloc[0:n - 1]` to `iloc[0:n]` (or remove the slice and use `country_data` directly) so that the most recent row is included. 
  
 :::::::::::::
  
@@ -313,10 +303,13 @@ Re-create the `calculate_life_expectancy_change()` function with the print state
 
 Not very often. We planted this bug for teaching purposes, and a current chatbot would usually get this line right.
 
-However, there is a plausible reason an off-by-one slip like this could happen. Python counts positions from 0, so the last item in a list of `n` items is at position `n - 1`. R counts from 1, so the last item is at position `n`. A model trained on a lot of Python code can occasionally carry the Python habit over into R.
+However, there is a plausible reason a slip like this could happen. 
+In Python, *slices* and *ranges* stop just *before* the end point you give them. 
+So `country_data.iloc[0:n - 1]` stops one row short of row `n - 1`, and `range(0, n - 1)` likewise stops one short of `n - 1`. 
+It is very easy to write `0:n - 1` meaning "up to and including the last row" and accidentally leave the last row out.
 
-The same kind of mistake can appear whenever code is translated between languages with different conventions, so it is worth checking even when the code looks sensible.
-Indeed, noticing mistakes in code can be difficult precisely because they are unpredictable: you should get into the habit of checking for them and validating the output of your code because manually reviewing large volumes of code in detail is very difficult. 
+These "off-by-one" errors are one of the most common mistakes made when programming in any language -- including in code generated by a chatbot -- so it is worth checking even when the code looks sensible.
+Indeed, noticing mistakes in code can be difficult precisely because they are unpredictable: you should get into the habit of checking for them and validating the output of your code because manually reviewing large volumes of code in detail is very difficult.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -332,9 +325,10 @@ Programming languages typically have at least one framework to create unit tests
 Of course, you will also need to check the tests so that you can be confident that they are correct and/or testing the right things.
 
 :::::::::::::::::::::::::::::::::::::::::  callout
+
 ## Learn more about Unit Testing
 
-If you're interested in learning more about unit testing in R you could investigate the [testthat](https://testthat.r-lib.org/) package. 
+If you're interested in learning more about unit testing in Python you could investigate the [pytest](https://docs.pytest.org/) framework.
 
 For some training materials on unit testing in Python have a look at the [Byte-sized RSE lesson on Unit Testing Code](https://carpentries-incubator.github.io/byte-sized-rse-testing/index.html)
 
@@ -366,6 +360,7 @@ Look again at the three functions in our script: `calculate_life_expectancy_chan
 1. `calculate_life_expectancy_change()` deserves the closest scrutiny because its output is what would be reported as a result, and it contains the logic where subtle errors can hide. The two plotting functions contain mostly boilerplate and deserve less effort.
 2. No. The plot of `total_change` looks perfectly reasonable even with the bug, because every bar is shifted by a similar small amount. A plot can display wrong numbers just as clearly as correct ones, so it can't validate the calculation behind it.
 3. Errors such as missing axis labels, a wrong colour scale, or an empty or garbled plot are easy to see. Errors in *what data is being plotted* (for example, plotting the wrong column or a filtered subset by mistake) are much harder to spot, as the plot will still look polished.
+
 :::::::::::::
  
 ::::::::::::::::
@@ -377,7 +372,7 @@ Look again at the three functions in our script: `calculate_life_expectancy_chan
 Ask the chatbot to review the code and provide constructive feedback on how it could be improved. 
 For example:
  
-> Please review the following R code. Check that it does what its comments say it does, and point out any bugs or edge cases that could produce incorrect results. 
+> Please review the following Python code. Check that it does what its comments say it does, and point out any bugs or edge cases that could produce incorrect results. 
  
 Then paste in the code from this episode.
  
@@ -392,7 +387,7 @@ To get a different perspective, you could also try starting a new chat session o
 ::: solution
  
 Results will vary between chatbots and between runs, so there's no single right answer. 
-Many chatbots will spot the `n - 1` error when asked to compare the comments with the code, but not all will, and some will flag "problems" that aren't really problems or suggest unnecessary changes.
+Many chatbots will spot the slicing error when asked to compare the comments with the code, but not all will, and some will flag "problems" that aren't really problems or suggest unnecessary changes.
 Responses may include suggestions pitched at a greater level of expertise than learners could yet be expected to possess.
  
 - A chatbot reviewing code can be a useful additional check, but it is not a substitute for testing.
@@ -437,17 +432,17 @@ Suppose you ask the chatbot how to improve the plots in our script.
 It replies that you could make them interactive, so that learners can hover over a line to see the exact values, by using a different plotting package called `plotly`. 
 It suggests adding the following to your script:
  
-```r
-library(plotly)
+```python
+import plotly.express as px
 
-americas_change_plot <- plot_life_expectancy_change(americas_change)
-ggplotly(americas_change_plot)
+fig = px.bar(americas_change, x="total_change", y="country")
+fig.show()
 ```
  
 Before you install this package, run the checks:
  
 1. **Does the package exist?** 
-   Search for it on [CRAN](https://cran.r-project.org). 
+   Search for it on [PyPI](https://pypi.org). 
    Is there also a GitHub repository for it?
 2. **Is it the official package?** 
    Who is the author/maintainer? 
@@ -459,8 +454,8 @@ What else would you want to know before you do?
  
 ::: solution
  
-1. **It exists.** `plotly` is listed on CRAN, and its CRAN page links to a GitHub repository ([plotly/plotly.R](https://github.com/plotly/plotly.R)).
-2. **It appears to be legitimate.** The CRAN page names a maintainer and the organisation behind it (Plotly Technologies Inc.), links to a project website and documentation ([plotly-r.com](https://plotly-r.com)), lists a bug-report page, and shows a long history of versions. Its dependencies include `ggplot2`, which fits with the chatbot's suggestion of converting an existing ggplot with `ggplotly()`.
+1. **It exists.** `plotly` is listed on PyPI, and its page links to a GitHub repository ([plotly/plotly.py](https://github.com/plotly/plotly.py)).
+2. **It appears to be legitimate.** The PyPI page names the organisation behind it (Plotly Technologies Inc.), links to a project website and documentation ([plotly.com/python](https://plotly.com/python/)), lists a very large number of downloads, and shows a long history of versions.
 3. **The name isn't a lookalike of something else.** `plotly` is the original, well-known package, not a variation on the name of another one.
 
 On this evidence it is reasonable to install `plotly`. 
@@ -474,7 +469,7 @@ AI-generated code that runs cleanly and looks well-structured can still be wrong
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
 - Code that runs without errors and produces plausible-looking output can still contain logical errors.
-- It's important to check AI-generated code and in order to sport logical errors.
+- It's important to check AI-generated code and in order to spot logical errors.
 - Work out the expected answer by hand on a small dataset before running the code, then compare.
 - Print statements let you inspect intermediate values and see what the code is actually doing.
 - Focus the most scrutiny on the calculations behind the results you will report, and less scrutiny on routine boilerplate such as plotting code.
