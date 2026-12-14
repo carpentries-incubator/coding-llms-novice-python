@@ -1,5 +1,5 @@
 ---
-title: "Introducing LLMs as a Tool to Learn R"
+title: "Introducing LLMs as a Tool to Learn Python"
 teaching: 10 # teaching time in minutes
 exercises: 15 # exercise time in minutes
 ---
@@ -8,8 +8,8 @@ exercises: 15 # exercise time in minutes
 
 - **Identify** your learning goals
 - **Choose** an AI chatbot
-- **Understand** the basics of R
-- **Use** R to load data
+- **Understand** the basics of Python
+- **Use** Python to load data
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -17,7 +17,7 @@ exercises: 15 # exercise time in minutes
 
 - What do I want to learn?
 - What AI chatbots are available to me?
-- How do I get started with R?
+- How do I get started with Python?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -57,46 +57,64 @@ Discuss with each other and with your instructor:
 
 Consult with your instructor on which LLMs are appropriate to use today and open a session.
 
-## Getting Started with R
+## Getting Started with Python
 
-### Why learn R?
+### Why learn Python?
 
-We'll use R in this lesson to practice running code and asking an AI chatbot for help.
-While we don't aim to provide a comprehensive introduction to R, there are several reasons why R is a good choice:
+We'll use Python in this lesson to practice running code and asking an AI chatbot for help.
+While we don't aim to provide a comprehensive introduction to Python, there are several reasons why it is a good choice:
 
-- R does not involve lots of pointing and clicking, and that's a good thing
-- R code is great for reproducibility
-- R is interdisciplinary and extensible
-- R works on data of all shapes and sizes
-- R produces high-quality graphics
-- R has a large and welcoming community
+- Python does not involve lots of pointing and clicking, and that's a good thing
+- Python source code is relatively easy for humans to read
+- Python code is great for reproducibility
+- Python is interdisciplinary and extensible
+- Python works on data of all shapes and sizes
+- Python produces high-quality graphics
 
-This list and significant amounts of the content below have been adapted from [Data Analysis and Visualisation in R](https://southampton-rsg-training.github.io/data-analysis-and-visualisation-r) by Southampton Research Software Group licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
-For more information, check out the original lesson as well as [Data Analysis and Visualization in R for Ecologists](https://datacarpentry.github.io/R-ecology-lesson) and [R for Reproducible Scientific Analysis](https://swcarpentry.github.io/r-novice-gapminder).
+:::::::::::::::::::::::::::::::::::::: testimonial
 
-### What is R?  What is RStudio?
+### This lesson is built on the work of others
 
-The term "`R`" is used to refer to both the programming language and the software that interprets the scripts written using it.
+Most of this lesson is adapted from AI Carpentry's [Learning to Code in R with AI Chatbots](https://carpentries-incubator.github.io/coding-with-llms-novice/), much of which in turn was based on [Data Analysis and Visualisation in R](https://southampton-rsg-training.github.io/data-analysis-and-visualisation-r) by Southampton Research Software Group licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), and [Data Analysis and Visualization in R for Ecologists](https://datacarpentry.github.io/R-ecology-lesson) and [R for Reproducible Scientific Analysis](https://swcarpentry.github.io/r-novice-gapminder).
 
-[RStudio](https://posit.co/products/open-source/rstudio) is a very popular way to not only write R scripts but also to interact with the R software.
-To function correctly, RStudio needs R and therefore both need to be installed on your computer.
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
-### Knowing your way around RStudio
+### What is Python?  What is Positron?
 
-Let's start by learning about [RStudio](https://posit.co/products/open-source/rstudio), which is an open-source Integrated Development Environment (IDE) for working with R.
+The term _Python_ is used to refer to both the programming language and the software that interprets the scripts written using it.
 
-We will use RStudio IDE to write code, navigate the files on our computer, inspect the variables we are going to create, and visualize the plots we will generate.
+[Positron](https://posit.co/products/ide/positron) is a program designed to make coding for data science easier, with a lot of features supporting Python.
+To run your code, Positron needs a working installation of Python, so both need to be present on your computer.
+
+### Knowing your way around Positron
+
+Let's start by learning about Positron, which is an open-source Integrated Development Environment (IDE).
+
+We will use Positron to write code, navigate the files on our computer, inspect the variables we are going to create, and visualize the plots we will generate.
 
 ![RStudio Interface.  Clockwise from top left: Source, Environment, Output, Console.](
-    fig/rstudio-annotated.png
+    fig/positron-annotated.png
 ){
-    alt="RStudio interface showing four panes."
+    alt="Positron interface showing four panes."
 }
 
-RStudio is divided into 4 "Panes": the **Source** for your documents containing code (aka "scripts"; top-left, in the default layout), your **Environment/History** (top-right) which shows all the objects in your working space (Environment) and your command history (History), your **Files/Plots/Packages/Help/Viewer** (bottom-right), and the R **Console** (bottom-left).
-The placement of these panes and their content can be customized (see menu, Tools -> Global Options -> Pane Layout).
+Positron runs your code using a **Python environment**: a self-contained Python setup with its own packages.
+During [setup](../learners/setup.md) you created an environment for this lesson's project folder, and Positron uses it when that folder is open.
+The active environment is shown in the **interpreter picker** at the top of the window; clicking it lets you see the environments available to you and switch between them.
 
-## R Basics
+The default layout split Positron's interface into four main panes:
+
+- **Source** (centre): where you open and edit your code files. 
+  Python code can be written here and saved as a file with a name ending with `.py` so you can re-run it later.
+- **Console** (below the editor): a live Python session where you can type a single line of code, run it, and immediately see the result.
+  Code typed here is run straight away but is not saved.
+  The Console can also contain the output of code run from the Source pane.
+- **Session information** (top-right): includes information about the current Python session, e.g. a list of values and datasets, and some details about their contents. 
+  This can help us keep track of what we have created.
+- **Output** contains previews of plots and other images/files we create with the code that we run.
+  Images here can be "popped out" into their own tab in the Editor pane, to view a larger version.
+
+## Python Basics
 
 ### Running commands
 
