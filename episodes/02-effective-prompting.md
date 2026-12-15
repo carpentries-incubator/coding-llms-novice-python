@@ -430,7 +430,7 @@ Here is one possible explanation that you might get from a chatbot (in this case
 Copy the code from the AI response into your Positron **Console** and run it.
 You should see a line plot where each continent appears in a different color, with a legend automatically added to the right side.
 
-![Scatter plot of year versus GDP per capita with points colored by continent](
+![Line plot of year versus GDP per capita, one line for each country in the data, colored by continent](
     fig/02-line-plot-colour-seaborn.png
 ){
     alt="Line plot showing year on the x-axis and GDP per capita on the y-axis, with one line per country coloured by continent, showing different colours for Africa, Americas, Asia, Europe, and Oceania."
